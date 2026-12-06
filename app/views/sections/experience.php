@@ -55,7 +55,7 @@ $bigPhotos = [2 => [0], 4 => [0, 3]];
                 $focus = PHOTO_FOCUS[$photo['focus']] ?? PHOTO_FOCUS['center'];
                 ?>
               <figure class="gallery__item<?= in_array($i, $bigPhotos[$n] ?? [], true) ? ' gallery__item--big' : '' ?>">
-                <img src="<?= e(site_asset($photo['path'])) ?>" alt="<?= e($alt) ?>" loading="lazy" decoding="async" data-exp-img<?= img_size_attrs($photo['path']) ?><?= $focus !== PHOTO_FOCUS['center'] ? ' style="object-position:' . $focus . '"' : '' ?>>
+                <picture><?= webp_source($photo['path']) ?><img src="<?= e(site_asset($photo['path'])) ?>" alt="<?= e($alt) ?>" loading="lazy" decoding="async" data-exp-img<?= img_size_attrs($photo['path']) ?><?= $focus !== PHOTO_FOCUS['center'] ? ' style="object-position:' . $focus . '"' : '' ?>></picture>
                 <?php if ($i === 0 && $caption !== ''): ?><figcaption><?= e($caption) ?></figcaption><?php endif; ?>
               </figure>
             <?php endforeach; ?>

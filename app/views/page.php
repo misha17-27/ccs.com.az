@@ -80,7 +80,9 @@ $langUrl = static fn(string $l): string => $post ? post_url($post, $l) : url($pa
 <?php if ($page): ?>
   <script type="application/ld+json"><?= json_encode(site_schema($pageKey, $post), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <?php endif; ?>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -172,7 +174,8 @@ $langUrl = static fn(string $l): string => $post ? post_url($post, $l) : url($pa
         <li><?= e(txt('contact.address')) ?></li>
         <li><a href="<?= e(phone_href()) ?>"><?= e(phone_display()) ?></a></li>
         <?php if (setting('contact_email') !== ''): ?>
-          <li><a href="mailto:<?= e(setting('contact_email')) ?>"><?= e(setting('contact_email')) ?></a></li>
+          <?php // email_off: Cloudflare would turn the address into a /cdn-cgi/ link that crawlers report as broken ?>
+          <li><!--email_off--><a href="mailto:<?= e(setting('contact_email')) ?>"><?= e(setting('contact_email')) ?></a><!--/email_off--></li>
         <?php endif; ?>
         <li><a href="<?= e(instagram_url()) ?>" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="<?= e(tiktok_url()) ?>" target="_blank" rel="noopener">TikTok</a></li>

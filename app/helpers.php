@@ -46,8 +46,10 @@ function get_str(string $key, int $max = 200): string
 
 function is_https(): bool
 {
+    // behind Cloudflare the visitor's scheme is in X-Forwarded-Proto and CF-Visitor: {"scheme":"https"}
     return (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-        || strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+        || strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'
+        || str_contains($_SERVER['HTTP_CF_VISITOR'] ?? '', '"https"');
 }
 
 /**

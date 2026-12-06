@@ -33,6 +33,13 @@ $permanent = static function (string $to) use ($query): void {
     exit;
 };
 
+// http://ccs.com.az and www.ccs.com.az → https://ccs.com.az (other hosts, such as a local preview, are left alone)
+$host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+if ($host === 'www.' . SITE_HOST || ($host === SITE_HOST && !is_https())) {
+    header('Location: https://' . SITE_HOST . ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
+    exit;
+}
+
 // Design prototypes and the old version picker
 if (in_array($segments[0] ?? '', ['v1', 'v2', 'v3', 'index.html', 'index.php'], true)) {
     $permanent('/');

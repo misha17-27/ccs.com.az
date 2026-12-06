@@ -24,7 +24,7 @@ $rows = $partners ? array_chunk($partners, (int)ceil(count($partners) / 2)) : []
                 [$w, $h] = img_size((string)$partner['logo']);
                 // Logos that are not square are shown whole instead of cropped
                 $contain = $w && abs($w - $h) / $w > .05;
-                $img = '<img src="' . e($partner['logo']) . '" alt="' . e($partner['name']) . '" title="' . e($partner['name']) . '" width="150" height="150" loading="lazy">';
+                $img = '<picture>' . webp_source((string)$partner['logo']) . '<img src="' . e(site_asset((string)$partner['logo'])) . '" alt="' . e($partner['name']) . '" title="' . e($partner['name']) . '" width="150" height="150" loading="lazy" decoding="async"></picture>';
                 ?>
               <li class="logo-tile<?= $contain ? ' logo-tile--contain' : '' ?>"><?= $partner['url'] ? '<a href="' . e($partner['url']) . '" target="_blank" rel="noopener">' . $img . '</a>' : $img ?></li>
             <?php endforeach; ?>

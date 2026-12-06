@@ -20,7 +20,7 @@ $covers = ['7694345186855456020', '7693584921171856646', '7691019885664652565', 
     <a class="tt__grid" href="<?= e(tiktok_url()) ?>" target="_blank" rel="noopener" aria-label="<?= e(tiktok_handle() . ' — ' . ui('tt_follow')) ?>" data-reveal>
       <?php foreach ($covers as $id): $src = '/assets/img/tiktok/' . $id . '.jpg'; ?>
         <span class="tt__cover">
-          <img src="<?= e($src) ?>" alt="" loading="lazy"<?= img_size_attrs($src) ?>>
+          <picture><?= webp_source($src) ?><img src="<?= e(site_asset($src)) ?>" alt="" loading="lazy" decoding="async"<?= img_size_attrs($src) ?>></picture>
           <span class="tt__badge" aria-hidden="true"><svg class="icon icon--fill"><use href="#i-tiktok"/></svg></span>
         </span>
       <?php endforeach; ?>

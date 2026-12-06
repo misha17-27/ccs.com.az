@@ -9,6 +9,9 @@ defined('CCS') || exit;
 
 const SITE_NAME = 'Cost Control Services';
 
+/** The one address of the site: http:// and www. lead here (index.php), so search engines see no copies. */
+const SITE_HOST = 'ccs.com.az';
+
 /** Share image (og:image) for pages without their own one and without one on the home page (Admin → Pages). */
 const DEFAULT_OG_IMAGE = '/assets/img/og-image.jpg';
 
@@ -144,6 +147,15 @@ function img_size(string $src): array
 {
     $info = str_starts_with($src, '/') ? @getimagesize(BASE_PATH . $src) : false;
     return $info ? [$info[0], $info[1]] : [0, 0];
+}
+
+/** <source> of the WebP copy saved next to a local JPEG or PNG (same name, .webp) for a <picture>; '' when there is none. */
+function webp_source(string $src): string
+{
+    $webp = preg_replace('/\.(jpe?g|png)$/i', '.webp', $src);
+    return $webp !== $src && str_starts_with($src, '/') && is_file(BASE_PATH . $webp)
+        ? '<source srcset="' . e(site_asset($webp)) . '" type="image/webp">'
+        : '';
 }
 
 function img_size_attrs(string $src): string
@@ -302,7 +314,8 @@ function site_schema(string $pageKey, ?array $post = null): array
         'name' => SITE_NAME,
         'alternateName' => 'Cost Control',
         'url' => $origin . url('home'),
-        'logo' => $origin . '/assets/img/logo-mark.svg',
+        'logo' => $origin . '/assets/img/logo-512.png',
+        'image' => $origin . (($home['og_image'] ?? '') ?: DEFAULT_OG_IMAGE),
         'description' => pick($home, 'seo_description'),
         'telephone' => '+' . preg_replace('/\D+/', '', phone_display()),
         'address' => [
@@ -327,8 +340,8 @@ function site_schema(string $pageKey, ?array $post = null): array
     if (setting('contact_email') !== '') {
         $org['email'] = setting('contact_email');
     }
-    if (!empty($home['og_image'])) {
-        $org['image'] = $origin . $home['og_image'];
+    if (setting('contact_map') !== '') {
+        $org['hasMap'] = setting('contact_map');
     }
     $graph = [$org];
 

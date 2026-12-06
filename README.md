@@ -41,6 +41,8 @@
 
 Главный ключевой запрос — **restoran auditi / аудит ресторана / restaurant audit** (Баку): он стоит в начале title, в H1 и в текстах страниц. Всё это меняется в админке (Səhifələr и Mətnlər). Каждая страница отдаёт `canonical`, `hreflang` для AZ/RU/EN, Open Graph и данные schema.org (JSON-LD): компания (`ProfessionalService`) с адресом, телефоном и услугами, хлебные крошки на внутренних страницах и `FAQPage` на странице вопросов. Картинка для соцсетей по умолчанию — `assets/img/og-image.jpg` (1200×630); своя картинка страницы или главной в Səhifələr её заменяет.
 
+Один адрес сайта — `https://ccs.com.az`: `http://` и `www.` перенаправляются туда (301, в `index.php`), чтобы у Google не было копий. Иконки: `favicon.ico` и `apple-touch-icon.png` в корне, `assets/img/favicon.svg`, логотип для разметки — `assets/img/logo-512.png`. Рядом с JPEG-картинками сайта лежат WebP-копии с тем же именем — `webp_source()` отдаёт их браузерам, которые их понимают. CSS и JS кэшируются браузером на год (ссылки с `?v=`), картинки на месяц (`deploy/htaccess.conf`). Без токена Instagram `/api/instagram.php` отдаёт снимок ленты из `assets/data/instagram.json`.
+
 ## Блог
 
 Список статей — `/bloq`, `/ru/blog`, `/en/blog`; статья — `/bloq/<адрес>` (адреса RU/EN свои). Пока в **Bloq** выключено «Bloq saytda görünsün», блога нет в меню, подвале и `sitemap.xml`, а его страницы отдают `noindex`; по прямой ссылке их можно открыть и проверить. Статьи дают schema.org `BlogPosting` и хлебные крошки «Главная → Блог → Статья». Картинки статей лежат в `uploads/blog/` — включайте папку в резервные копии.

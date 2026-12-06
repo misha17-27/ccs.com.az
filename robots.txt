@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /api/
+Allow: /api/instagram.php
 
 Sitemap: https://ccs.com.az/sitemap.xml

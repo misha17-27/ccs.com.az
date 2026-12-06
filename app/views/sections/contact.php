@@ -28,7 +28,7 @@ $waLabels = [
         <li><span class="contact__ic"><svg class="icon"><use href="#i-phone"/></svg></span><div><span class="contact__label"><?= e(ui('contact_phone')) ?></span><a href="<?= e(phone_href()) ?>"><?= e(phone_display()) ?></a></div></li>
         <li><span class="contact__ic"><svg class="icon icon--fill"><use href="#i-whatsapp"/></svg></span><div><span class="contact__label"><?= e(ui('contact_whatsapp')) ?></span><a href="<?= e(whatsapp_url()) ?>" target="_blank" rel="noopener"><?= e(preg_replace('#^https://#', '', whatsapp_url())) ?></a></div></li>
         <?php if ($email !== ''): ?>
-          <li><span class="contact__ic"><svg class="icon"><use href="#i-mail"/></svg></span><div><span class="contact__label"><?= e(ui('contact_email')) ?></span><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a></div></li>
+          <li><span class="contact__ic"><svg class="icon"><use href="#i-mail"/></svg></span><div><span class="contact__label"><?= e(ui('contact_email')) ?></span><!--email_off--><a href="mailto:<?= e($email) ?>"><?= e($email) ?></a><!--/email_off--></div></li>
         <?php endif; ?>
         <li><span class="contact__ic"><svg class="icon"><use href="#i-instagram"/></svg></span><div><span class="contact__label"><?= e(ui('contact_instagram')) ?></span><a href="<?= e(instagram_url()) ?>" target="_blank" rel="noopener"><?= e(instagram_handle()) ?></a></div></li>
       </ul>

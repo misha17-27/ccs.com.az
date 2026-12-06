@@ -93,11 +93,18 @@ function respond(array $payload, int $maxAge): void
     exit;
 }
 
-/** Serve the last good copy if there is one, otherwise an error the front end can fall back from. */
+/**
+ * Serve the last good copy if there is one, else the snapshot bundled with the site (a 503 would show up
+ * as an error in the browser console and in Lighthouse), else an error the front end can fall back from.
+ */
 function fail(?array $cache, int $status, string $error): void
 {
     if ($cache) {
         respond($cache['payload'], 300);
+    }
+    $snapshot = read_json(dirname(__DIR__) . '/assets/data/instagram.json');
+    if ($snapshot && !empty($snapshot['items'])) {
+        respond($snapshot, 300);
     }
     http_response_code($status);
     header('Cache-Control: no-store');

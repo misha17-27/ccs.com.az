@@ -3,7 +3,7 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/ccscom/public_html/
     # Public site: router (index.php), styles/scripts/images, API endpoints (contact form, Instagram feed)
-    - /bin/cp index.php robots.txt $DEPLOYPATH
+    - /bin/cp index.php robots.txt favicon.ico apple-touch-icon.png $DEPLOYPATH
     - /bin/cp -R assets $DEPLOYPATH
     - /bin/cp -R api $DEPLOYPATH
     # Admin panel and the PHP core with the site templates (app/.htaccess denies web access), plus the uploads folder rules.

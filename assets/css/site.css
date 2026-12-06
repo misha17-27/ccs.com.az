@@ -56,6 +56,8 @@ body {
 body.menu-open { overflow: hidden; }
 
 img { display: block; max-width: 100%; height: auto; }
+/* <picture> only offers a WebP copy: its <img> is laid out as if the picture were not there */
+picture { display: contents; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -203,7 +205,8 @@ ul, ol { padding: 0; list-style: none; }
 .btn--block { width: 100%; }
 
 .btn--primary {
-  background: var(--blue);
+  /* a shade under --blue: white text keeps the 4.5:1 contrast Lighthouse asks for */
+  background: #2D67F7;
   color: #fff;
   box-shadow: 0 14px 34px -14px rgba(47, 107, 255, .9), inset 0 1px 0 rgba(255, 255, 255, .25);
 }
@@ -1495,6 +1498,15 @@ a.lang__btn { display: inline-block; line-height: 1.4; }
   transition-delay: var(--delay, 0s);
 }
 .js [data-reveal].is-visible { opacity: 1; transform: none; }
+/* The first screen comes in by itself, without waiting for site.js: its title is the page's
+   Largest Contentful Paint, which Google counts only once the title is visible. */
+.js .hero [data-reveal], .js .page-head [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  animation: reveal-in .9s var(--ease) var(--delay, 0s) both;
+}
+@keyframes reveal-in { from { opacity: 0; transform: translateY(26px); } }
 
 /* =========================================================
    Responsive

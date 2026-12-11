@@ -57,14 +57,16 @@ admin_header(t('nav.settings'), 'settings', $user);
         <p class="muted small"><?= e(t('settings.turnstile_hint')) ?></p>
       <?php endif; ?>
       <div class="form-grid">
-        <?php foreach (SETTING_FIELDS as $key => [$s, $az, $ru, $type]): if ($s !== $section) continue; ?>
+        <?php foreach (SETTING_FIELDS as $key => [$s, $az, $ru, $type, $default]): if ($s !== $section) continue; ?>
           <label class="field<?= $section === 'security' ? ' full' : '' ?>">
             <span class="label"><?= e(admin_lang() === 'ru' ? $ru : $az) ?></span>
             <?php if ($type === 'password'): ?>
               <input type="password" name="<?= $key ?>" value="" autocomplete="new-password"
                 placeholder="<?= e(setting($key) !== '' ? t('settings.secret_saved') : '') ?>">
             <?php else: ?>
-              <input type="<?= $type ?>" name="<?= $key ?>" value="<?= e(setting($key)) ?>">
+              <?php // a field added after the site was set up shows its default, so saving the form does not empty it;
+                    // an empty link shows the default the site uses in its place (setting_url) ?>
+              <input type="<?= $type ?>" name="<?= $key ?>" value="<?= e($type === 'url' ? (setting($key) ?: $default) : setting($key, $default)) ?>"<?= $default !== '' ? ' placeholder="' . e($default) . '"' : '' ?>>
             <?php endif; ?>
           </label>
         <?php endforeach; ?>

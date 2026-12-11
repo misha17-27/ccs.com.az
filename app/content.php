@@ -351,6 +351,7 @@ const SETTING_FIELDS = [
     'contact_instagram' => ['contacts', 'Instagram linki', 'Ссылка на Instagram', 'url', 'https://www.instagram.com/costcontrol.services/'],
     'contact_tiktok' => ['contacts', 'TikTok linki', 'Ссылка на TikTok', 'url', 'https://www.tiktok.com/@costcontrol.services'],
     'contact_map' => ['contacts', 'Google Maps linki', 'Ссылка на Google Maps', 'url', ''],
+    'contact_postal' => ['contacts', 'Poçt indeksi (məs. AZ1000)', 'Почтовый индекс (напр. AZ1000)', 'text', ''],
     'notify_email' => ['notify', 'Yeni sorğular bu ünvana göndərilsin', 'Отправлять новые заявки на адрес', 'email', ''],
     'turnstile_site_key' => ['security', 'Turnstile Site Key', 'Turnstile Site Key', 'text', ''],
     'turnstile_secret_key' => ['security', 'Turnstile Secret Key', 'Turnstile Secret Key', 'password', ''],

@@ -270,9 +270,15 @@ function whatsapp_url(bool $withGreeting = false): string
     return 'https://wa.me/' . $number . ($withGreeting ? '?text=' . rawurlencode(ui('wa_greeting')) : '');
 }
 
+/** A link from Admin → Settings; an empty field (saved before the field had a value) means its default. */
+function setting_url(string $key): string
+{
+    return setting($key) ?: SETTING_FIELDS[$key][4];
+}
+
 function instagram_url(): string
 {
-    return setting('contact_instagram', 'https://www.instagram.com/costcontrol.services/');
+    return setting_url('contact_instagram');
 }
 
 /** "@costcontrol.services" from the Instagram link. */
@@ -284,7 +290,7 @@ function instagram_handle(): string
 
 function tiktok_url(): string
 {
-    return setting('contact_tiktok', 'https://www.tiktok.com/@costcontrol.services');
+    return setting_url('contact_tiktok');
 }
 
 /** "@costcontrol.services" from the TikTok link. */
@@ -327,7 +333,7 @@ function site_schema(string $pageKey, ?array $post = null): array
         'areaServed' => ['@type' => 'Country', 'name' => ui('country')],
         'foundingDate' => '2021',
         'knowsAbout' => array_values(array_filter(array_map('trim', explode(',', pick($home, 'keywords'))), 'strlen')),
-        'sameAs' => [instagram_url(), tiktok_url()],
+        'sameAs' => array_values(array_filter([instagram_url(), tiktok_url()])),
         'hasOfferCatalog' => [
             '@type' => 'OfferCatalog',
             'name' => plain(pick($pages['services'], 'h1') ?: pick($pages['services'], 'name')),
@@ -342,6 +348,9 @@ function site_schema(string $pageKey, ?array $post = null): array
     }
     if (setting('contact_map') !== '') {
         $org['hasMap'] = setting('contact_map');
+    }
+    if (setting('contact_postal') !== '') {
+        $org['address']['postalCode'] = setting('contact_postal');
     }
     $graph = [$org];
 
